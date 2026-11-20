@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "castsound" do
-  version "1.0.36"
-  sha256 "1b59ceccb0339a910e0899aab68a9629575260c32ca6a4b409dc28b838a0644d"
+  version "1.0.37"
+  sha256 "912c154bfa9bf98a10e78863d8d481c41c70b27755bd7a6aad70a920d8338262"
 
   url "https://github.com/CastSound/CastSound-Desktop/releases/download/v#{version}/CastSound-#{version}-macos-universal.dmg"
   name "CastSound"
