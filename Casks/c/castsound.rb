@@ -3,7 +3,7 @@
 
 cask "castsound" do
   version "1.0.38"
-  sha256 "1d89bb9a38ea68bd1a87a24750cc14cdabec5c775a47b38c2be180f8c4af89d6"
+  sha256 "d51f37f6a5c4eeccc94c3ff1ef5e5680a07f546f9558a40bb63bd9081025db56"
 
   url "https://github.com/CastSound/CastSound-Desktop/releases/download/v#{version}/CastSound-#{version}-macos-universal.dmg"
   name "CastSound"
