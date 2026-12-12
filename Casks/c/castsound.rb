@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "castsound" do
-  version "1.0.40"
-  sha256 "e4f438106c7676e168a87b86ccb32cf7633bb717e8b2bdaed80f1a41a6282a09"
+  version "1.0.41"
+  sha256 "248c02901beba4dee88afb4b0213d361ed8f4d0d0c2c4550ea7bbd83f8e2aa2e"
 
   url "https://github.com/CastSound/CastSound-Desktop/releases/download/v#{version}/CastSound-#{version}-macos-universal.dmg"
   name "CastSound"
@@ -25,15 +25,15 @@ cask "castsound" do
     touch "Library/Application Support/com.devculi.castsound/.managed_by_homebrew", base: :home
   end
 
-  uninstall script: {
-    executable:   "#{appdir}/CastSound.app/Contents/MacOS/castsound-uninstall",
-    args:         ["-y"],
-    sudo:         true,
-    must_succeed: false,
+  # Homebrew also runs uninstall actions on upgrades and reinstalls.
+  uninstall_postflight_steps do
+    remove "Library/Application Support/com.devculi.castsound/.managed_by_homebrew", base: :home
+  end
+
+  zap script: {
+    executable: "#{appdir}/CastSound.app/Contents/MacOS/castsound-uninstall",
+    args:       ["-y"],
   }
-  uninstall delete: [
-    "#{appdir}/CastSound.app",
-  ]
 
   zap trash: [
     "~/Library/Application Support/CastSound",
@@ -41,4 +41,10 @@ cask "castsound" do
     "~/Library/Caches/com.devculi.castsound",
     "~/Library/Preferences/com.devculi.castsound.plist",
   ]
+
+  caveats <<~EOS
+    A normal uninstall keeps the system audio drivers and USB helper.
+    To remove them and your CastSound settings, use
+      brew uninstall --cask --zap castsound/tap/castsound
+  EOS
 end
